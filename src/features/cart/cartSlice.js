@@ -59,6 +59,12 @@ export const cartSlice = createSlice({
     clearCart: (state) => {
       state.items = [];
     }
+  },
+  extraReducers: (builder) => {
+    // Automatically reset cart to empty when auth/logout is dispatched
+    builder.addCase('auth/logout', (state) => {
+      state.items = [];
+    });
   }
 });
 
